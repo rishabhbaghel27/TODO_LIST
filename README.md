@@ -4,7 +4,7 @@ A stylish and fully functional To-Do web app built with vanilla HTML, CSS,
 and JavaScript — with persistent storage so your tasks never disappear.
 
 ## 🔴 Live Demo
-(Coming Soon)
+https://rishabhbaghel27.github.io/TODO_LIST/
 
 ## ✨ Features
 - ➕ Add tasks with title, priority level, and due date
