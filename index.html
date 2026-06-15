@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do App</title>
+  <link rel="stylesheet" href="TODO.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h1>My Tasks</h1>
+        <p class="subtitle" id="taskSummary">0 tasks remaining</p>
+      </div>
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle dark mode">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </div>
+
+    <!-- Add / Edit Task Form -->
+    <div class="add-task-box">
+      <input type="text" id="taskInput" placeholder="Add a new task..." maxlength="100" />
+      <div class="task-options">
+        <select id="prioritySelect">
+          <option value="low">🟢 Low Priority</option>
+          <!-- <option value="medium" selected>🟡 Medium Priority</option> -->
+          <option value="high">🔴 High Priority</option>
+        </select>
+        <input type="date" id="dueDateInput" />
+        <button class="add-btn" id="formBtn" onclick="addTask()">+ Add Task</button>
+      </div>
+      <!-- Cancel row — only visible when editing -->
+      <div class="cancel-row" id="cancelRow" style="display:none;">
+        <span class="editing-hint">✏️ You are editing a task</span>
+        <button class="cancel-btn" onclick="cancelEdit()">✕ Cancel Edit</button>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterTasks('all', this)">All</button>
+      <button class="filter-btn" onclick="filterTasks('active', this)">Active</button>
+      <button class="filter-btn" onclick="filterTasks('completed', this)">Completed</button>
+      <button class="filter-btn" onclick="filterTasks('high', this)">🔴 High</button>
+      <!-- <button class="filter-btn" onclick="filterTasks('medium', this)">🟡 Medium</button> -->
+      <button class="filter-btn" onclick="filterTasks('low', this)">🟢 Low</button>
+    </div>
+
+    <!-- Task List -->
+    <div class="task-list" id="taskList"></div>
+
+    <!-- Footer -->
+    <div class="footer" id="footer" style="display:none;">
+      <span id="completedCount"></span>
+      <button class="clear-btn" onclick="clearCompleted()">Clear Completed</button>
+    </div>
+
+  </div>
+
+  <script src="TODO.js"></script>
+</body>
+</html>
